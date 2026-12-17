@@ -1,0 +1,68 @@
+<Window x:Class="EmailAutomationStudio.Desktop.Views.SetupWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="First-Run Setup Wizard — Email Automation Studio"
+        Height="560" Width="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,14">
+            <TextBlock Text="Welcome to Email Automation Studio" FontSize="22" FontWeight="Bold" />
+            <TextBlock Text="Standalone Windows Desktop Email Automation — Local SQLite Storage, DPAPI Encryption, Zero AI APIs" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <TabControl x:Name="WizardTabs" Grid.Row="1">
+            <TabItem Header="1. Workspace &amp; Security">
+                <ScrollViewer Margin="12">
+                    <StackPanel>
+                        <TextBlock Text="Local Data Folder &amp; Database" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6" />
+                        <TextBlock x:Name="DataFolderText" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14" />
+                        <TextBlock Text="Safety &amp; Privacy Guarantees" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6" />
+                        <TextBlock TextWrapping="Wrap" Text="• Each customer receives an independent email (no BCC bulk sending).&#x0a;• Passwords and OAuth tokens are encrypted via Windows DPAPI (CurrentUser).&#x0a;• Circuit Breaker halts campaigns immediately if a provider returns 550 5.4.5 quota or authentication errors.&#x0a;• Zero external backend or AI API calls." />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="2. Choose Sending Method">
+                <ScrollViewer Margin="12">
+                    <StackPanel>
+                        <TextBlock Text="Select a preset to configure later in Connections, or start safely with Mock Provider:" Margin="0,0,0,12" TextWrapping="Wrap" />
+                        <RadioButton x:Name="PresetMockRadio" Content="Mock Provider (Recommended for safe testing without sending real emails)" IsChecked="True" Margin="0,0,0,8" />
+                        <RadioButton x:Name="PresetGmailSmtpRadio" Content="Gmail SMTP (smtp.gmail.com:587 with Google App Password)" Margin="0,0,0,8" />
+                        <RadioButton x:Name="PresetOutlookRadio" Content="Outlook / Microsoft 365 SMTP (smtp.office365.com:587)" Margin="0,0,0,8" />
+                        <RadioButton x:Name="PresetGmailApiRadio" Content="Gmail API (OAuth 2.0 browser sign-in with gmail.send scope)" Margin="0,0,0,14" />
+
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Quick Google / SMTP Setup Tips" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Text="• For Gmail SMTP: Enable 2-Step Verification on Google Account, generate a 16-character App Password, and enter it in Connections.&#x0a;• For Gmail API: Create a Desktop App OAuth Client in Google Cloud Console, enable Gmail API, and sign in via browser." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="3. Ready">
+                <StackPanel Margin="16" VerticalAlignment="Center">
+                    <TextBlock Text="Setup Complete!" FontSize="20" FontWeight="Bold" Margin="0,0,0,8" />
+                    <TextBlock TextWrapping="Wrap" Text="You can now import Excel (.xlsx/.xls), CSV, or TXT recipient lists, compose personalized emails with live previews, test your connection without sending emails, and monitor sequential delivery in real time." Margin="0,0,0,14" />
+                    <TextBlock Text="Tip: Enable 'Dry Run' in Sending Monitor to simulate an entire campaign before sending real mail." Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Skip" Style="{StaticResource SecondaryButtonStyle}" Click="SkipClick" Margin="0,0,10,0" />
+            <Button Content="Back" Style="{StaticResource SecondaryButtonStyle}" Click="BackClick" Margin="0,0,10,0" />
+            <Button x:Name="NextFinishButton" Content="Next" Style="{StaticResource PrimaryButtonStyle}" Click="NextOrFinishClick" Width="110" />
+        </StackPanel>
+    </Grid>
+</Window>
