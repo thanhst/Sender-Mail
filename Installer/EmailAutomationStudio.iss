@@ -2,6 +2,11 @@
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Email Automation Studio"
 #define MyAppExeName "EmailAutomationStudio.exe"
+#define PublishFolder AddBackslash(SourcePath) + "..\publish\win-x64"
+
+#if !FileExists(PublishFolder + "\" + MyAppExeName)
+  #error EmailAutomationStudio.exe is missing from publish\win-x64. Publish EmailAutomationStudio.Desktop with the InnoSetupWinX64 profile first.
+#endif
 
 [Setup]
 AppId={{8D6B7E52-7F3E-4C1B-A8D5-5A2F8B413A91}
@@ -26,7 +31,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\publish\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishFolder}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
